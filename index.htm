@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasure Hunt Objek Geografi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:rgba(255,255,255,0.95);
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#0B4F6C;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:25px;
+    color:#555;
+}
+
+.petunjuk{
+    background:#E8F5E9;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.petunjuk h2{
+    color:#2E7D32;
+    margin-bottom:10px;
+}
+
+.mission-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border:3px solid #4CAF50;
+    border-radius:20px;
+    padding:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#1B5E20;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:15px;
+}
+
+.check{
+    transform:scale(1.5);
+    margin-right:10px;
+}
+
+.footer{
+    margin-top:30px;
+    text-align:center;
+}
+
+.progress{
+    width:100%;
+    height:30px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#4CAF50;
+    text-align:center;
+    color:white;
+    line-height:30px;
+    transition:0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🗺️ Treasure Hunt Objek Geografi</h1>
+
+<p class="subtitle">
+Jelajahi lingkungan sekolah dan temukan objek-objek geografi berikut!
+</p>
+
+<div class="petunjuk">
+<h2>📋 Petunjuk Kegiatan</h2>
+<ul>
+<li>Bekerjalah dalam kelompok 4–5 orang.</li>
+<li>Temukan setiap objek yang ada pada daftar misi.</li>
+<li>Foto objek sebagai bukti.</li>
+<li>Diskusikan termasuk objek material, formal, atau fungsional.</li>
+<li>Centang misi yang telah selesai.</li>
+</ul>
+</div>
+
+<div class="mission-grid">
+
+<div class="card">
+<h3>🌳 Misi 1</h3>
+<p>Temukan objek yang termasuk <b>Biosfer</b>.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>💧 Misi 2</h3>
+<p>Temukan objek yang termasuk <b>Hidrosfer</b>.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>⛰️ Misi 3</h3>
+<p>Temukan objek yang termasuk <b>Litosfer</b>.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>🏫 Misi 4</h3>
+<p>Temukan contoh objek sosial di sekolah.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>🌱 Misi 5</h3>
+<p>Cari fenomena yang menunjukkan hubungan manusia dan lingkungan.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>📍 Misi 6</h3>
+<p>Temukan objek yang dapat dianalisis menggunakan pendekatan keruangan.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>🚲 Misi 7</h3>
+<p>Temukan objek yang memiliki fungsi bagi aktivitas warga sekolah.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+<div class="card">
+<h3>📸 Misi Bonus</h3>
+<p>Ambil foto objek geografi paling unik di sekolah.</p>
+<label>
+<input type="checkbox" class="task">
+Misi Selesai
+</label>
+</div>
+
+</div>
+
+<div class="footer">
+<h2>🎯 Progress Misi</h2>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar">0%</div>
+</div>
+
+<h3 id="status">0 dari 8 misi selesai</h3>
+
+</div>
+
+</div>
+
+<script>
+
+const tasks = document.querySelectorAll(".task");
+const progressBar = document.getElementById("progressBar");
+const statusText = document.getElementById("status");
+
+tasks.forEach(task=>{
+    task.addEventListener("change",updateProgress);
+});
+
+function updateProgress(){
+
+    let checked = document.querySelectorAll(".task:checked").length;
+    let total = tasks.length;
+
+    let percent = Math.round((checked/total)*100);
+
+    progressBar.style.width = percent + "%";
+    progressBar.innerHTML = percent + "%";
+
+    statusText.innerHTML =
+    checked + " dari " + total + " misi selesai";
+
+    if(percent === 100){
+        alert("🎉 Selamat! Semua misi Treasure Hunt Geografi berhasil diselesaikan!");
+    }
+}
+</script>
+
+</body>
+</html>
